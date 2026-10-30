@@ -1,0 +1,23 @@
+<div class="book-card">
+
+    <img [src]="items.productImageUrl" [alt]="items.productName" (click)="onImageClick()" class="book-image">
+
+    <div class="book-info">
+
+        <div class="book-meta">
+            <span>Existencia: {{ items.productStock }}</span>
+        </div>
+
+        <h3>{{ items.productName }}</h3>
+
+        <p class="price">
+            Q{{ items.productPrice }}
+        </p>
+
+        <a class="btn btn-buy" target="_blank">
+            Comprar
+        </a>
+
+    </div>
+
+</div>

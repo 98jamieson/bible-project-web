@@ -1,0 +1,40 @@
+<div>
+    <div>
+
+        <div class="producto-card" ng-repeat="producto in productos" *ngFor="let item of listOfProducts; index as i;">
+
+
+
+            <!-- Imagen del producto -->
+            <div class="producto-imagen">
+                <img src={{item.productImageUrl}} alt="">
+            </div>
+
+            <!-- Contenido -->
+            <div class="producto-contenido">
+
+                <!-- Categoría -->
+                <!-- <span class="producto-categoria">{{ item.categoria }}</span> -->
+
+                <!-- Nombre -->
+                <h2 class="producto-nombre">{{ item.productName }}</h2>
+
+                <!-- Descripción -->
+                <p class="producto-descripcion">{{ item.productCategoryId }}</p>
+
+                <!-- Precio -->
+                <div class="producto-precio-wrapper">
+                    <span class="precio-actual">${{ item.productPrice }}</span>
+                    <span class="precio-original" ng-if="producto.precioOriginal">
+
+                    </span>
+                </div>
+
+                <button class="btn-agregar" ng-click="agregarAlCarrito(producto)">
+                    agregarAlCarrito
+                </button>
+
+            </div>
+
+        </div>
+    </div>

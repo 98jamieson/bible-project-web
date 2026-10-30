@@ -1,0 +1,18 @@
+<div class="modal-overlay">
+
+    <div class="modal-content" (click)="$event.stopPropagation()" (click)="closeModal()">
+
+        <button class="close-btn">✕</button>
+
+        <img [src]="items.productImageUrl" alt="Product">
+
+        <h2>{{ items.productName }}</h2>
+
+        <!-- <p>{{ items.productName }}</p> -->
+
+        <h3>Price: {{ items.productPrice }}</h3>
+
+
+    </div>
+
+</div>
