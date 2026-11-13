@@ -46,23 +46,9 @@ export class BookGridComponent implements OnInit {
 
   }
 
-
   ngOnInit(): void {
-    this.productService.getProductsf().subscribe({
-      next: (data) => {
-        this.listOfProducts = data;
-        console.log(data);
-        console.log(this.listOfProducts)
-        console.log(this.listOfProducts[0].productName)
-      },
-
-      error: (error) => {
-        console.error('API error:', error);
-        this.errorMessage = 'Could not load weather data.';
-      }
-    })
+    this.loadProducts();
   }
-
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['filters'] && !changes['filters'].firstChange) {
@@ -71,10 +57,10 @@ export class BookGridComponent implements OnInit {
   }
 
   loadProducts(): void {
-
     this.productService.getProducts(this.filters).subscribe({
       next: (data) => {
         this.listOfProducts = data;
+        this.totalProductsChange.emit(data.length);
         this.errorMessage = '';
       },
       error: (error) => {
@@ -85,16 +71,10 @@ export class BookGridComponent implements OnInit {
   }
 
   get filteredProducts(): Product[] {
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
 
-    const search = this.searchText.toLowerCase().trim();
-
-    if (!search) {
-      return this.listOfProducts;
-    }
-
-    return this.listOfProducts.filter(product =>
-      product.productName?.toLowerCase().includes(search)
-    );
+    return this.listOfProducts.slice(startIndex, endIndex);
   }
 
 

@@ -21,52 +21,38 @@ export class ProductService {
   private http = inject(HttpClient);
 
   private apiUrl = 'https://localhost:7141/api/product';
-  private apiUrl2 = 'https://localhost:7141/api/product/'
 
-  getProducts(_filters: ProductFilters): Observable<Product[]> {
-    return this.http.get<Product[]>(this.apiUrl);
-
-  }
-
-  getProduct(n: number): Observable<ProductDetails[]> {
-    return this.http.get<ProductDetails[]>(this.apiUrl2 + n);
-
-
-  }
-
-
-
-  getProductsf(filters: ProductFilters = {}): Observable<Product[]> {
-
+  getProducts(filters: ProductFilters = {}): Observable<Product[]> {
     let params = new HttpParams();
 
     Object.entries(filters).forEach(([key, value]) => {
-      if (value !== undefined &&
-        value !== null &&
-        value !== '') {
-
+      if (value !== undefined && value !== null && value !== '') {
         params = params.set(key, String(value));
       }
     });
 
-    return this.http.get<Product[]>(
-      `${this.apiUrl}`,
-      { params }
-    );
+    return this.http.get<Product[]>(this.apiUrl, { params });
   }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  getProduct(id: number): Observable<ProductDetails[]> {
+    return this.http.get<ProductDetails[]>(
+      `${this.apiUrl}/${id}`
+    );
+  }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -13,54 +13,11 @@ import { CommonModule, NgForOf, NgIf } from '@angular/common';
 export class BookPaginationComponent {
 
 
-  searchText: string = '';
+  currentFilters: ProductFilters = {};
 
-  onSearchChange(value: string): void {
-    this.searchText = value;
+  onFiltersChanged(filters: ProductFilters): void {
+    this.currentFilters = filters;
   }
-
-
-  filters: ProductFilters = {};
-
-  currentPage = 1;
-  pageSize = 8;
-  totalProducts = 0;
-
-  get totalPages(): number {
-    return Math.ceil(this.totalProducts / this.pageSize);
-  }
-
-  get pages(): number[] {
-    return Array.from(
-      { length: this.totalPages },
-      (_, i) => i + 1
-    );
-  }
-
-  onFiltersChange(filters: ProductFilters): void {
-    this.filters = { ...filters };
-    this.currentPage = 1;
-  }
-
-  onTotalProductsChange(total: number): void {
-    this.totalProducts = total;
-  }
-
-  changePage(page: number): void {
-    if (page >= 1 && page <= this.totalPages) {
-      this.currentPage = page;
-    }
-
-  }
-
-  previousPage(): void {
-    this.changePage(this.currentPage - 1);
-  }
-
-  nextPage(): void {
-    this.changePage(this.currentPage + 1);
-  }
-
 
 
 

@@ -9,51 +9,39 @@ import { ProductFilters } from '../../services/product.service';
 })
 export class FiltersSidebarComponent {
 
+  @Output() filtersChanged = new EventEmitter<ProductFilters>();
 
-  @Output() filtersChange = new EventEmitter<ProductFilters>();
+  filters: ProductFilters = {
+    name: '',
+    categoryId: undefined,
+    sortBy: 'name_asc'
+  };
 
-  filters: ProductFilters = {};
-
-  // Search by product name
   onSearch(event: Event): void {
     const input = event.target as HTMLInputElement;
 
-    this.filters = {
-      ...this.filters,
-      name: input.value
-    };
-
+    this.filters.name = input.value;
     this.emitFilters();
   }
 
-  // Filter by category
   onCategoryChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
 
-    this.filters = {
-      ...this.filters,
-      categoryId: select.value
-        ? Number(select.value)
-        : undefined
-    };
+    this.filters.categoryId = select.value
+      ? Number(select.value)
+      : undefined;
 
     this.emitFilters();
   }
 
-  // Sort products
   onSortChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
 
-    this.filters = {
-      ...this.filters,
-      sortBy: select.value || undefined
-    };
-
+    this.filters.sortBy = select.value;
     this.emitFilters();
   }
 
-  // Emit updated filters to parent
-  private emitFilters(): void {
-    this.filtersChange.emit({ ...this.filters });
+  emitFilters(): void {
+    this.filtersChanged.emit({ ...this.filters });
   }
 }
