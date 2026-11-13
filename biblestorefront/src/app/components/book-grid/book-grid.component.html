@@ -1,9 +1,9 @@
 <div class="products-container">
-    <app-book-card *ngFor="let item of listOfProducts" [items]="item" (openModal)="showProductModal($event)">
+    <app-book-card *ngFor="let item of filteredProducts" [items]="item" (openModal)="showProductModal($event)">
     </app-book-card>
 </div>
 
-
+<!-- *ngFor="let item of listOfProducts" -->
 
 <app-product-modal *ngIf="selectedProduct" [items]="selectedProduct" (close)="closeModal()">
 </app-product-modal>

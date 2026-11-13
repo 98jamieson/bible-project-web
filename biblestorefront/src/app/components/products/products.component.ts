@@ -20,7 +20,7 @@ export class ProductsComponent implements OnInit {
   errorMessage = '';
 
   ngOnInit(): void {
-    this.productService.getProducts().subscribe({
+    this.productService.getProductsf().subscribe({
       next: (data) => {
         this.listOfProducts = data;
         console.log(data);

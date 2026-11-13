@@ -1,4 +1,4 @@
-<div class="filters">
+<!-- <div class="filters">
 
     <div class="logo-container">
         <img src="/logo.jpeg" alt="Book Store Logo">
@@ -6,8 +6,7 @@
     </div>
 
     <div class="filter-controls">
-        <input type="text" placeholder="🔍 Buscar">
-
+        <input type="text" placeholder="🔍 Buscar Biblia..." (input)="onSearch($event)">
         <select>
             <option value="">Todas las categorías</option>
             <option value="kids">Biblias para niños</option>
@@ -20,6 +19,38 @@
             <option value="priceLow">Precio mas bajo</option>
             <option value="priceHigh">Precio mas alto</option>
         </select>
+    </div>
+
+</div> -->
+
+<div class="filters">
+
+    <div class="logo-container">
+        <img src="/logo.jpeg" alt="Book Store Logo">
+        <h2>Biblias+</h2>
+    </div>
+
+    <div class="filter-controls">
+
+        <!-- Search by name -->
+        <input type="text" placeholder="🔍 Buscar Biblia..." (input)="onSearch($event)">
+
+        <!-- Filter by category -->
+        <select (change)="onCategoryChange($event)">
+            <option value="">Todas las categorías</option>
+            <option value="1">Biblias para niños</option>
+            <option value="2">Biblias para hombre</option>
+            <option value="3">Biblias para mujeres</option>
+        </select>
+
+        <!-- Sort products -->
+        <select (change)="onSortChange($event)">
+            <option value="">Ordenar por</option>
+            <option value="title">Título A-Z</option>
+            <option value="priceLow">Precio más bajo</option>
+            <option value="priceHigh">Precio más alto</option>
+        </select>
+
     </div>
 
 </div>

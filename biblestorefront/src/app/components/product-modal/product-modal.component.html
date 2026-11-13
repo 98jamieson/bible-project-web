@@ -1,18 +1,94 @@
-<div class="modal-overlay">
+<div class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
 
-    <div class="modal-content" (click)="$event.stopPropagation()" (click)="closeModal()">
+        <button class="close-btn" type="button" aria-label="Close product details" (click)="closeModal()">✕</button>
 
-        <button class="close-btn">✕</button>
+        <div class="product-layout">
 
-        <img [src]="items.productImageUrl" alt="Product">
+            <!-- LEFT: Product gallery -->
+            <section class="product-gallery">
 
-        <h2>{{ items.productName }}</h2>
+                <div class="carousel-container" *ngIf="productlist.length > 0; else fallbackImage">
 
-        <!-- <p>{{ items.productName }}</p> -->
+                    <button class="carousel-btn prev" type="button" aria-label="Previous image"
+                        *ngIf="productlist.length > 1" (click)="previousImage()">
+                        &#10094;
+                    </button>
 
-        <h3>Price: {{ items.productPrice }}</h3>
+                    <img class="main-image" [src]="activeImageUrl" [alt]="productSelected.productName">
 
+                    <button class="carousel-btn next" type="button" aria-label="Next image"
+                        *ngIf="productlist.length > 1" (click)="nextImage()">
+                        &#10095;
+                    </button>
+                </div>
 
+                <ng-template #fallbackImage>
+                    <div class="carousel-container">
+                        <img class="main-image" [src]="productSelected.productImageUrl"
+                            [alt]="productSelected.productName">
+                    </div>
+                </ng-template>
+
+                <div class="gallery-footer" *ngIf="productlist.length > 0">
+
+                    <p class="image-counter">
+                        {{ currentImageIndex + 1 }} / {{ productlist.length }}
+                    </p>
+
+                    <div class="thumbnails-container">
+                        <button class="thumbnail-item" type="button" *ngFor="let prod of productlist; let i = index"
+                            [class.active]="i === currentImageIndex" [attr.aria-label]="'View image ' + (i + 1)"
+                            [attr.aria-pressed]="i === currentImageIndex" (click)="selectImage(i)">
+
+                            <img [src]="prod.productImageUrl" [alt]="prod.productName">
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- RIGHT: Product information -->
+            <section class="product-info">
+
+                <span class="product-eyebrow">Detalles del producto</span>
+
+                <h2 class="product-title">
+                    {{ productSelected.productName }}
+                </h2>
+
+                <div class="price-section">
+                    <span class="price-label">Precio</span>
+                    <h3 class="product-price">
+                        {{ productSelected.productPrice }}
+                    </h3>
+                </div>
+
+                <div class="info-divider"></div>
+
+                <p class="product-description">
+                    Explore our collection of Bibles and gifts.
+                    Contact us for more information about this product.
+                </p>
+
+                <div class="product-detail-row" *ngIf="productSelected.productCategoryName">
+                    <span>Category</span>
+                    <strong>{{ productSelected.productCategoryName }}</strong>
+                </div>
+
+                <div class="product-detail-row">
+                    <span>Product ID</span>
+                    <strong>#{{ productSelected.productId }}</strong>
+                </div>
+
+                <div class="product-actions">
+                    <button class="inquiry-btn" type="button" (click)="closeModal()">
+                        Continuar Navegando
+                    </button>
+                </div>
+
+            </section>
+
+        </div>
     </div>
-
 </div>

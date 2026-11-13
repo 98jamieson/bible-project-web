@@ -1,10 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, inject } from '@angular/core';
 import { BookCardComponent } from '../book-card/book-card.component';
-import { ProductService } from '../../services/product.service';
+import { ProductFilters, ProductService } from '../../services/product.service';
 import { Product } from '../../models/product';
 import { CommonModule } from '@angular/common';
 import { ProductModalComponent } from '../product-modal/product-modal.component';
-import { MatDialog } from '@angular/material/dialog';
 
 
 
@@ -17,15 +16,18 @@ import { MatDialog } from '@angular/material/dialog';
 export class BookGridComponent implements OnInit {
 
 
+  @Input() searchText: string = '';
+  @Input() filters: ProductFilters = {};
+  @Input() currentPage = 1;
+  @Input() pageSize = 8;
+  @Output() totalProductsChange = new EventEmitter<number>();
+
 
 
   private productService = inject(ProductService)
 
   listOfProducts: Product[] = [];
   errorMessage = '';
-
-
-
   selectedProduct: Product | null = null;
   isModalOpen = false;
 
@@ -34,7 +36,6 @@ export class BookGridComponent implements OnInit {
 
 
   showProductModal(product: Product) {
-    console.log('Book received:', product);
     this.selectedProduct = product;
 
 
@@ -47,7 +48,7 @@ export class BookGridComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.productService.getProducts().subscribe({
+    this.productService.getProductsf().subscribe({
       next: (data) => {
         this.listOfProducts = data;
         console.log(data);
@@ -61,6 +62,45 @@ export class BookGridComponent implements OnInit {
       }
     })
   }
+
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['filters'] && !changes['filters'].firstChange) {
+      this.loadProducts();
+    }
+  }
+
+  loadProducts(): void {
+
+    this.productService.getProducts(this.filters).subscribe({
+      next: (data) => {
+        this.listOfProducts = data;
+        this.errorMessage = '';
+      },
+      error: (error) => {
+        console.error('API error:', error);
+        this.errorMessage = 'Could not load products.';
+      }
+    });
+  }
+
+  get filteredProducts(): Product[] {
+
+    const search = this.searchText.toLowerCase().trim();
+
+    if (!search) {
+      return this.listOfProducts;
+    }
+
+    return this.listOfProducts.filter(product =>
+      product.productName?.toLowerCase().includes(search)
+    );
+  }
+
+
+
+
+
 
 
 
