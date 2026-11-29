@@ -1,82 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
+:host {
+    /* Brand colors */
+    --logo-blue: #93B4F1;
+    --primary-blue: #1746A2;
+    --hover-blue: #10377F;
+    --soft-blue: #EDF3FF;
+    --text-dark: #243454;
+    --text-muted: #687995;
 
-/* Product image */
-img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
+    /* WhatsApp colors */
+    --whatsapp-green: #128C7E;
+    --whatsapp-hover: #075E54;
+    --whatsapp-focus: #25D366;
+
+    /* Disabled colors */
+    --disabled-bg: #E5E7EB;
+    --disabled-text: #9CA3AF;
+
+    display: block;
+    height: 100%;
 }
 
-/* Information section */
-.book-info {
-  padding: 16px;
+/* PRODUCT CARD */
+
+.book-card {
+    background: #FFFFFF;
+    border: 1px solid #E1EAF8;
+    border-radius: 18px;
+    padding: 16px;
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    box-shadow: 0 4px 16px rgba(23, 70, 162, 0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
-/* Author */
-.book-meta {
-  margin-bottom: 8px;
+.book-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--logo-blue);
+    box-shadow: 0 12px 28px rgba(23, 70, 162, 0.13);
 }
 
-.book-meta span {
-  font-size: 0.85rem;
-  color: #6b7280;
-}
-
-/* Title */
-.book-info h3 {
-  margin: 0 0 12px;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #111827;
-  line-height: 1.4;
-}
-
-/* Price */
-.price {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: #2563eb;
-  margin-bottom: 16px;
-}
-
-/* Buy button */
-.btn-buy {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  background-color: #2563eb;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.btn-buy:hover {
-  background-color: #1d4ed8;
-}
-
-.btn-buy:active {
-  transform: scale(0.98);
-}
-
-/* Optional card hover animation */
-.producto-card:hover img {
-  transform: scale(1.03);
-}
-
-.producto-card img {
-  transition: transform 0.3s ease;
-}
+/* PRODUCT IMAGE */
 
 .book-image {
-  cursor: pointer;
-  transition: transform 0.3s ease;
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    box-sizing: border-box;
+
+    background: #F4F7FF;
+    border-radius: 12px;
+    padding: 12px;
+
+    cursor: pointer;
+    transition: transform 0.25s ease;
 }
 
 .book-image:hover {
-  transform: scale(1.05);
+    transform: scale(1.02);
+}
+
+/* PRODUCT INFORMATION */
+
+.book-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+    padding: 2px 4px 4px;
+}
+
+/* STOCK */
+
+.book-meta {
+    align-self: flex-start;
+    background: var(--soft-blue);
+    color: var(--primary-blue);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.book-meta.out-of-stock {
+    background: #FEF2F2;
+    color: #B91C1C;
+}
+
+/* PRODUCT TITLE */
+
+.book-info h3 {
+    margin: 0;
+    min-height: 48px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--text-dark);
+    text-transform: none;
+}
+
+/* PRICE */
+
+.price {
+    margin: auto 0 0;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+
+    color: var(--primary-blue);
+}
+
+/* BUTTON CONTAINER */
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/* SHARED BUTTON PROPERTIES */
+
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* VIEW PRODUCT BUTTON */
+
+.btn-buy {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+}
+
+.btn-buy:hover:not(:disabled) {
+    background: var(--hover-blue);
+    box-shadow: 0 4px 12px rgba(23, 70, 162, 0.20);
+}
+
+.btn-buy:focus-visible {
+    outline: 3px solid var(--logo-blue);
+    outline-offset: 3px;
+}
+
+/* WHATSAPP BUTTON */
+
+.btn-whatsapp {
+    background: var(--whatsapp-green);
+    color: #FFFFFF;
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+    background: var(--whatsapp-hover);
+    box-shadow: 0 4px 12px rgba(18, 140, 126, 0.20);
+}
+
+.btn-whatsapp:focus-visible {
+    outline: 3px solid var(--whatsapp-focus);
+    outline-offset: 3px;
+}
+
+/* WHATSAPP ICON */
+
+.whatsapp-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* DISABLED BUTTONS */
+
+.btn:disabled {
+    background: var(--disabled-bg);
+    color: var(--disabled-text);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .book-card {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .book-image {
+        height: 200px;
+    }
+
+    .book-info h3 {
+        font-size: 15px;
+    }
+
+    .price {
+        font-size: 21px;
+    }
+
+    .btn {
+        font-size: 12px;
+        min-height: 44px;
+    }
+
+    .card-actions {
+        gap: 8px;
+    }
+
+    .whatsapp-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .book-card,
+    .book-image,
+    .btn {
+        transition: none;
+    }
+
+    .book-card:hover,
+    .book-image:hover,
+    .btn:active:not(:disabled) {
+        transform: none;
+    }
 }

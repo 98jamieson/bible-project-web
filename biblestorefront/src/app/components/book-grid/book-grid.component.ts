@@ -34,11 +34,8 @@ export class BookGridComponent implements OnInit {
 
 
 
-
   showProductModal(product: Product) {
     this.selectedProduct = product;
-
-
   }
 
   closeModal(): void {
@@ -61,14 +58,16 @@ export class BookGridComponent implements OnInit {
       next: (data) => {
         this.listOfProducts = data;
         this.totalProductsChange.emit(data.length);
-        this.errorMessage = '';
+        console.log(this.listOfProducts)
+
       },
       error: (error) => {
         console.error('API error:', error);
-        this.errorMessage = 'Could not load products.';
+        this.errorMessage = 'ERROR AL OBTENER DATOS ';
       }
     });
   }
+
 
   get filteredProducts(): Product[] {
     const startIndex = (this.currentPage - 1) * this.pageSize;
@@ -76,14 +75,4 @@ export class BookGridComponent implements OnInit {
 
     return this.listOfProducts.slice(startIndex, endIndex);
   }
-
-
-
-
-
-
-
-
-
-
 }

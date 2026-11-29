@@ -1,6 +1,11 @@
 export interface ProductDetails {
     productId: number;
     productName: string;
-    productCategoryName: string;
-    productImageUrl: string;
+    productPrice: number;
+    productDescription: string | null;
+
+    categoryId: number;
+    productCategoryName: string | null;
+
+    productImages: string[];
 }

@@ -5,18 +5,35 @@
     <div class="book-info">
 
         <div class="book-meta">
-            <span>Existencia: {{ items.productStock }}</span>
+            <span>
+                {{ items.productStock > 0
+                ? 'Existencia: ' + items.productStock
+                : 'Agotado' }}
+            </span>
         </div>
 
         <h3>{{ items.productName }}</h3>
 
         <p class="price">
-            Q{{ items.productPrice }}
+            Q{{ items.productPrice | number:'1.2-2' }}
         </p>
 
-        <a class="btn btn-buy" target="_blank">
-            Comprar
-        </a>
+        <div class="card-actions">
+
+            <button type="button" class="btn btn-buy" [disabled]="items.productStock <= 0" (click)="onImageClick()">
+
+                Ver producto
+
+            </button>
+
+            <button type="button" class="btn btn-whatsapp" [disabled]="items.productStock <= 0"
+                (click)="openWhatsApp()">
+
+                Consultar por WhatsApp
+
+            </button>
+
+        </div>
 
     </div>
 

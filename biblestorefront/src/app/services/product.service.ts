@@ -3,6 +3,7 @@ import { Product } from '../models/product';
 import { ProductDetails } from '../models/productdetails';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { ProductFilter } from '../models/ProductFilter';
 
 
 export interface ProductFilters {
@@ -22,23 +23,53 @@ export class ProductService {
 
   private apiUrl = 'https://localhost:7141/api/product';
 
-  getProducts(filters: ProductFilters = {}): Observable<Product[]> {
-    let params = new HttpParams();
 
-    Object.entries(filters).forEach(([key, value]) => {
-      if (value !== undefined && value !== null && value !== '') {
-        params = params.set(key, String(value));
-      }
-    });
 
-    return this.http.get<Product[]>(this.apiUrl, { params });
-  }
+  // getProduct(id: number): Observable<ProductDetails[]> {
+  //   return this.http.get<ProductDetails[]>(
+  //     `${this.apiUrl}/${id}`
+  //   );
+  // }
 
-  getProduct(id: number): Observable<ProductDetails[]> {
-    return this.http.get<ProductDetails[]>(
+  getProduct(id: number): Observable<ProductDetails> {
+    return this.http.get<ProductDetails>(
       `${this.apiUrl}/${id}`
     );
   }
+
+  getProducts(filters: ProductFilters = {}): Observable<Product[]> {
+
+    let params = new HttpParams();
+
+    if (filters.name?.trim()) {
+      params = params.set('Name', filters.name.trim());
+    }
+
+    if (filters.categoryId != null) {
+      params = params.set('CategoryId', filters.categoryId);
+    }
+
+    if (filters.minPrice != null) {
+      params = params.set('MinPrice', filters.minPrice);
+    }
+
+    if (filters.maxPrice != null) {
+      params = params.set('MaxPrice', filters.maxPrice);
+    }
+
+    if (filters.sortBy != null) {
+      params = params.set('SortBy', filters.sortBy);
+    }
+
+    return this.http.get<Product[]>(this.apiUrl + '/getall', { params });
+  }
+
+
+
+
+
+
+
 }
 
 

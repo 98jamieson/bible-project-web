@@ -1,29 +1,63 @@
 <div class="filters">
 
+    <!-- LOGO -->
     <div class="logo-container">
-        <img src="/logo.jpeg" alt="Book Store Logo">
-        <h2>Biblias+</h2>
+
+        <div class="logo-icon">
+            <img src="/logo.jpeg" alt="Biblias+">
+        </div>
+
+        <div class="logo-text">
+            <h2>Biblias<span>+</span></h2>
+            <p>Encuentra tu próxima Biblia</p>
+        </div>
+
     </div>
 
+    <!-- FILTER CONTROLS -->
     <div class="filter-controls">
 
-        <!-- Search by name -->
-        <input type="text" placeholder="🔍 Buscar Biblia..." (input)="onSearch($event)">
+        <!-- SEARCH -->
+        <div class="search-wrapper">
 
-        <!-- Filter by category -->
-        <select (change)="onCategoryChange($event)">
-            <option value="">Todas las categorías</option>
-            <option value="1">Biblias para niños</option>
-            <option value="2">Biblias para hombres</option>
-            <option value="3">Biblias para mujeres</option>
-        </select>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+            </svg>
 
-        <select (change)="onSortChange($event)">
-            <option value="">Título A-Z</option>
-            <option value="name_desc">Título Z-A</option>
-            <option value="price_asc">Precio más bajo</option>
-            <option value="price_desc">Precio más alto</option>
-        </select>
+            <input type="search" placeholder="Buscar Biblia..." aria-label="Buscar Biblia por nombre"
+                (input)="onSearch($event)">
+
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="select-wrapper">
+
+            <select aria-label="Filtrar por categoría" (change)="onCategoryChange($event)">
+
+                <option value="">Todas las categorías</option>
+                <option value="1">Biblias para niños</option>
+                <option value="2">Biblias para hombres</option>
+                <option value="3">Biblias para mujeres</option>
+
+            </select>
+
+        </div>
+
+        <!-- SORT -->
+        <div class="select-wrapper">
+
+            <select aria-label="Ordenar productos" (change)="onSortChange($event)">
+
+                <option value="name_asc">Título A-Z</option>
+                <option value="name_desc">Título Z-A</option>
+                <option value="price_asc">Precio más bajo</option>
+                <option value="price_desc">Precio más alto</option>
+
+            </select>
+
+        </div>
 
     </div>
 
