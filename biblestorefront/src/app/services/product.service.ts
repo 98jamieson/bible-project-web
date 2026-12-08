@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { ProductFilter } from '../models/ProductFilter';
 
+import { environment } from '../../environments/environment';
 
 export interface ProductFilters {
   name?: string;
@@ -21,8 +22,15 @@ export interface ProductFilters {
 export class ProductService {
   private http = inject(HttpClient);
 
-  private apiUrl = 'https://localhost:7141/api/product';
 
+
+  constructor() {
+    console.log('Environment API:', environment.apiUrl);
+    console.log('Product API:', this.apiUrl);
+  }
+  // private apiUrl = 'https://localhost:7141/api/product';
+
+  private apiUrl = `${environment.apiUrl}/Product`;
 
 
   // getProduct(id: number): Observable<ProductDetails[]> {
